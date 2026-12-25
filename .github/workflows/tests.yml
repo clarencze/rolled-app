@@ -1,0 +1,59 @@
+# Runs the tests on GitHub for every pull request, and again when something lands on main.
+name: Tests
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+# It can only read the code. It gets no passwords or keys.
+permissions:
+  contents: read
+
+# A newer push stops the older run.
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  EXPO_NO_TELEMETRY: '1'
+
+defaults:
+  run:
+    working-directory: YearRecapApp
+
+jobs:
+  quick:
+    name: Tests and lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # Locked to exact versions, so nobody can swap them out later.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: YearRecapApp/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npm run lint
+
+  phone:
+    name: iPhone version
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: YearRecapApp/package-lock.json
+      - run: npm ci
+      - run: npm run test:phone

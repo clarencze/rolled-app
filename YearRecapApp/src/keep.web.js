@@ -1,0 +1,21 @@
+// The PC preview only remembers things until the page is reloaded.
+const words = {};
+export const readWords = (key) => words[key] ?? {};
+export const keepWords = (key, value) => { words[key] = value; };
+export const readOpened = () => [];
+export const keepOpened = () => {};
+export const readPicked = () => [];
+export const keepPicked = () => {};
+let folded = [];
+export const readFolded = () => folded;
+export const keepFolded = (keys) => { folded = keys; };
+export const readDarkroom = () => ({});
+export const keepDarkroom = () => {};
+export const readMoments = () => ({});
+export const keepMoments = () => {};
+let seen = {};
+export const readSeen = () => seen;
+export const addSeen = (more) => { seen = { ...seen, ...more }; };
+let shown = [];
+export const readShown = () => shown;
+export const keepShown = (value) => { shown = value; };

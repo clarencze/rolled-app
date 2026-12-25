@@ -1,0 +1,27 @@
+{
+  "expo": {
+    "name": "Rolled",
+    "slug": "rolled",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "ios": {
+      "supportsTablet": true
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-image",
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "Rolled looks at your photos and videos to build your year. Nothing goes online."
+        }
+      ],
+      "expo-font",
+      "expo-video"
+    ]
+  }
+}

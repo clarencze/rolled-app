@@ -1,0 +1,52 @@
+{
+  "name": "rolled",
+  "version": "1.0.0",
+  "main": "index.js",
+  "dependencies": {
+    "@expo-google-fonts/gabarito": "^0.4.2",
+    "@expo-google-fonts/shrikhand": "^0.4.1",
+    "expo": "~58.1.5",
+    "expo-blur": "~58.0.7",
+    "expo-file-system": "~58.0.18",
+    "expo-font": "~58.0.12",
+    "expo-gl": "~58.0.4",
+    "expo-image": "~58.0.19",
+    "expo-image-manipulator": "~58.0.16",
+    "expo-keep-awake": "~58.0.4",
+    "expo-media-library": "~58.0.15",
+    "expo-notifications": "~58.1.12",
+    "expo-status-bar": "~58.0.6",
+    "expo-video": "~58.0.14",
+    "fflate": "^0.8.4",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-native": "0.88.2",
+    "react-native-svg": "15.16.0",
+    "react-native-web": "^0.21.4"
+  },
+  "scripts": {
+    "start": "expo start",
+    "ios": "expo start --ios",
+    "web": "expo start --web",
+    "preview": "set EXPO_NO_TELEMETRY=1&& expo start --localhost --port 8090",
+    "lint": "expo lint",
+    "test": "node --test \"tests/*.test.mjs\"",
+    "test:phone": "node --test tests/phone-copy.slow.mjs",
+    "phone": "node scripts/phone.mjs"
+  },
+  "private": true,
+  "devDependencies": {
+    "eslint": "^9.0.0",
+    "eslint-config-expo": "~58.0.4"
+  },
+  "overrides": {
+    "@expo/fingerprint": {
+      "minimatch": "^11.0.23"
+    },
+    "react-native-svg": {
+      "css-select": "^7.0.0",
+      "css-what": "^8.1.0",
+      "domutils": "^4.1.2"
+    }
+  }
+}
